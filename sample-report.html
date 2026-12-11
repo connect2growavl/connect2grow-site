@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="spruce">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample audit report | Connect to Grow</title>
+  <meta name="description" content="A sample Funnel and Messaging Audit for a fictional coaching business, showing exactly what a Connect to Grow report includes.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .sample-banner { background: var(--surface-alt); text-align: center; padding: 12px 20px; font-size: .95rem; }
+    .report { max-width: 900px; margin: 0 auto; }
+    .doc { background: var(--surface); border-radius: 24px; padding: clamp(28px, 5vw, 64px); box-shadow: 0 30px 60px -40px rgba(55,43,37,.35); }
+    .doc h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .doc h2:first-of-type { margin-top: 32px; }
+    .doc h3 { font-size: 1.25rem; margin: 0 0 8px; }
+    .cover-meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
+    @media (max-width: 640px) { .cover-meta { grid-template-columns: 1fr; } }
+    .cover-meta div { background: var(--bg); border-radius: 14px; padding: 14px 16px; }
+    .cover-meta dt { font-size: .82rem; color: var(--muted); }
+    .cover-meta dd { margin: 2px 0 0; font-weight: 600; }
+    .big3 { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; counter-reset: b3; }
+    .big3 li { counter-increment: b3; position: relative; background: var(--bg); border-radius: 14px; padding: 18px 20px 18px 64px; }
+    .big3 li::before { content: counter(b3); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-weight: 600; }
+    .big3 b { display: block; }
+    .impact { margin-top: 20px; padding: 18px 22px; border-radius: 14px; background: color-mix(in srgb, var(--primary) 10%, var(--surface)); }
+    .impact strong { color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; margin-top: 16px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+    .pill.good { background: color-mix(in srgb, var(--primary) 16%, white); color: var(--primary-hover); }
+    .pill.work { background: #FFF0C9; color: #7A5300; }
+    .pill.leak { background: color-mix(in srgb, var(--accent) 22%, white); color: var(--accent-text); }
+    .bars { margin-top: 18px; display: grid; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 150px minmax(0,1fr) 110px; gap: 12px; align-items: center; font-size: .95rem; }
+    @media (max-width: 600px) { .bar-row { grid-template-columns: 110px minmax(0,1fr) 84px; font-size: .88rem; } }
+    .bar { height: 14px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--primary); border-radius: 999px; }
+    .bar-row.leak .bar i { background: var(--accent); }
+    .bar-row b { text-align: right; font-weight: 600; white-space: nowrap; }
+    .bar-note { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+    .finding { border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-top: 16px; }
+    .finding-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .finding-top .rank { font-family: var(--font-hand); font-size: 1.3rem; color: var(--accent-text); margin-right: 4px; }
+    .finding dl { margin: 0; display: grid; gap: 10px; }
+    .finding dt { font-size: .82rem; font-weight: 600; color: var(--muted); }
+    .finding dd { margin: 0; }
+    .compare { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+    @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+    .compare div { background: var(--bg); border-radius: 14px; padding: 16px; font-size: .95rem; }
+    .compare span { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .compare q { font-family: var(--font-head); font-size: 1.05rem; quotes: "\201C" "\201D"; }
+    .plan { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 16px; }
+    @media (max-width: 760px) { .plan { grid-template-columns: 1fr; } }
+    .plan > div { background: var(--bg); border-radius: 16px; padding: 20px; }
+    .plan h3 { font-size: 1.1rem; }
+    .plan ul { margin: 0; padding-left: 18px; font-size: .95rem; }
+    .plan li { margin-bottom: 6px; }
+    .fine { font-size: .85rem; color: var(--muted); }
+    .end-cta { text-align: center; margin-top: 48px; }
+    @media print { .site-header, .sample-banner, .end-cta, .site-footer { display: none; } .doc { box-shadow: none; padding: 0; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Connect to Grow home">
+      <svg viewBox="0 0 346.6 60" class="logo" role="img" aria-label="connect to grow"><path d="M13.616 48.552Q10.074 48.552 7.359999999999999 47.010999999999996Q4.646 45.47 3.105 42.756Q1.564 40.042 1.564 36.5Q1.564 32.958 3.105 30.244Q4.646 27.53 7.337 25.989Q10.028 24.448 13.524 24.448Q16.928 24.448 19.688000000000002 26.081Q22.448 27.714 23.782 30.75L18.998 32.59Q18.262 31.072 16.744 30.152Q15.225999999999999 29.232 13.294 29.232Q11.408 29.232 9.936 30.174999999999997Q8.464 31.118 7.636 32.751Q6.808 34.384 6.808 36.5Q6.808 38.616 7.659 40.248999999999995Q8.51 41.882 10.004999999999999 42.825Q11.5 43.768 13.386 43.768Q15.318 43.768 16.836 42.778999999999996Q18.354 41.79 19.09 40.088L23.874 41.928Q22.54 45.056 19.802999999999997 46.804Q17.066 48.552 13.616 48.552Z M37.256 48.552Q33.806 48.552 31.115 47.010999999999996Q28.424 45.47 26.906 42.756Q25.388 40.042 25.388 36.5Q25.388 32.958 26.883000000000003 30.244Q28.378 27.53 31.046 25.989Q33.714 24.448 37.164 24.448Q40.614000000000004 24.448 43.282000000000004 25.989Q45.95 27.53 47.445 30.244Q48.94 32.958 48.94 36.5Q48.94 40.042 47.468 42.756Q45.996 45.47 43.328 47.010999999999996Q40.66 48.552 37.256 48.552ZM37.256 43.814Q39.142 43.814 40.614000000000004 42.870999999999995Q42.086 41.928 42.914 40.295Q43.742000000000004 38.662 43.742000000000004 36.5Q43.742000000000004 34.338 42.891000000000005 32.705Q42.040000000000006 31.072 40.568000000000005 30.128999999999998Q39.096000000000004 29.186 37.164 29.186Q35.232 29.186 33.760000000000005 30.106Q32.288000000000004 31.026 31.46 32.682Q30.632 34.338 30.632 36.5Q30.632 38.662 31.483000000000004 40.295Q32.334 41.928 33.829 42.870999999999995Q35.324 43.814 37.256 43.814Z M52.202 48.0V25.0H57.032000000000004L57.262 28.266000000000002Q58.366 26.426000000000002 60.137 25.437Q61.908 24.448 64.208 24.448Q66.968 24.448 68.923 25.552Q70.878 26.656 71.91300000000001 28.979Q72.94800000000001 31.302 72.94800000000001 35.028V48.0H67.79599999999999V36.224000000000004Q67.79599999999999 33.464 67.175 31.969Q66.554 30.474 65.42699999999999 29.875999999999998Q64.3 29.278 62.782000000000004 29.278Q60.206 29.232 58.78 30.98Q57.354 32.728 57.354 35.994V48.0Z M76.946 48.0V25.0H81.776L82.006 28.266000000000002Q83.11 26.426000000000002 84.881 25.437Q86.65199999999999 24.448 88.952 24.448Q91.71199999999999 24.448 93.66699999999999 25.552Q95.62199999999999 26.656 96.65699999999998 28.979Q97.692 31.302 97.692 35.028V48.0H92.53999999999999V36.224000000000004Q92.53999999999999 33.464 91.919 31.969Q91.298 30.474 90.17099999999999 29.875999999999998Q89.044 29.278 87.526 29.278Q84.94999999999999 29.232 83.524 30.98Q82.098 32.728 82.098 35.994V48.0Z M111.948 48.552Q108.58999999999999 48.552 105.99099999999999 47.010999999999996Q103.392 45.47 101.89699999999999 42.756Q100.40199999999999 40.042 100.40199999999999 36.5Q100.40199999999999 32.958 101.91999999999999 30.244Q103.43799999999999 27.53 106.083 25.989Q108.728 24.448 112.13199999999999 24.448Q115.214 24.448 117.698 26.035Q120.18199999999999 27.622 121.631 30.612000000000002Q123.08 33.602000000000004 123.08 37.742000000000004H105.738Q105.96799999999999 40.64 107.877 42.296Q109.786 43.952 112.40799999999999 43.952Q114.524 43.952 115.904 43.009Q117.28399999999999 42.066 118.06599999999999 40.548L122.61999999999999 42.480000000000004Q121.654 44.32 120.15899999999999 45.7Q118.66399999999999 47.08 116.61699999999999 47.816Q114.57 48.552 111.948 48.552ZM106.05999999999999 33.786H117.514Q117.37599999999999 32.13 116.548 31.049Q115.72 29.968 114.524 29.416Q113.32799999999999 28.864 111.994 28.864Q110.70599999999999 28.864 109.39499999999998 29.393Q108.08399999999999 29.922 107.16399999999999 31.026000000000003Q106.244 32.13 106.05999999999999 33.786Z M136.6 48.552Q133.058 48.552 130.344 47.010999999999996Q127.63 45.47 126.089 42.756Q124.548 40.042 124.548 36.5Q124.548 32.958 126.089 30.244Q127.63 27.53 130.321 25.989Q133.012 24.448 136.50799999999998 24.448Q139.912 24.448 142.672 26.081Q145.432 27.714 146.766 30.75L141.982 32.59Q141.24599999999998 31.072 139.72799999999998 30.152Q138.20999999999998 29.232 136.278 29.232Q134.392 29.232 132.92000000000002 30.174999999999997Q131.448 31.118 130.62 32.751Q129.792 34.384 129.792 36.5Q129.792 38.616 130.643 40.248999999999995Q131.494 41.882 132.98899999999998 42.825Q134.48399999999998 43.768 136.37 43.768Q138.302 43.768 139.82 42.778999999999996Q141.338 41.79 142.07399999999998 40.088L146.858 41.928Q145.524 45.056 142.78699999999998 46.804Q140.04999999999998 48.552 136.6 48.552Z M158.814 48.552Q155.18 48.552 153.27100000000002 46.735Q151.362 44.918 151.362 41.514V29.416H147.54399999999998V25.0H151.362V17.824H156.468V25.0H162.678V29.416H156.468V40.548Q156.468 42.158 157.22699999999998 42.986000000000004Q157.986 43.814 159.458 43.814Q159.918 43.814 160.47 43.629999999999995Q161.022 43.446 161.712 42.94L163.59799999999998 46.85Q162.402 47.678 161.206 48.114999999999995Q160.01 48.552 158.814 48.552Z  M185.57799999999997 48.552Q181.94399999999996 48.552 180.03499999999997 46.735Q178.12599999999998 44.918 178.12599999999998 41.514V29.416H174.30799999999996V25.0H178.12599999999998V17.824H183.23199999999997V25.0H189.44199999999998V29.416H183.23199999999997V40.548Q183.23199999999997 42.158 183.99099999999999 42.986000000000004Q184.74999999999997 43.814 186.22199999999998 43.814Q186.68199999999996 43.814 187.23399999999998 43.629999999999995Q187.78599999999997 43.446 188.47599999999997 42.94L190.36199999999997 46.85Q189.16599999999997 47.678 187.96999999999997 48.114999999999995Q186.77399999999997 48.552 185.57799999999997 48.552Z M203.88199999999998 48.552Q200.432 48.552 197.74099999999999 47.010999999999996Q195.04999999999998 45.47 193.53199999999998 42.756Q192.01399999999998 40.042 192.01399999999998 36.5Q192.01399999999998 32.958 193.509 30.244Q195.004 27.53 197.67199999999997 25.989Q200.33999999999997 24.448 203.79 24.448Q207.23999999999998 24.448 209.908 25.989Q212.576 27.53 214.07099999999997 30.244Q215.56599999999997 32.958 215.56599999999997 36.5Q215.56599999999997 40.042 214.094 42.756Q212.62199999999999 45.47 209.954 47.010999999999996Q207.286 48.552 203.88199999999998 48.552ZM203.88199999999998 43.814Q205.768 43.814 207.24 42.870999999999995Q208.712 41.928 209.54 40.295Q210.368 38.662 210.368 36.5Q210.368 34.338 209.517 32.705Q208.666 31.072 207.194 30.128999999999998Q205.72199999999998 29.186 203.79 29.186Q201.85799999999998 29.186 200.38599999999997 30.106Q198.914 31.026 198.08599999999998 32.682Q197.25799999999998 34.338 197.25799999999998 36.5Q197.25799999999998 38.662 198.10899999999998 40.295Q198.95999999999998 41.928 200.45499999999998 42.870999999999995Q201.95 43.814 203.88199999999998 43.814Z  M238.60399999999998 57.798Q236.166 57.798 234.211 57.384Q232.256 56.97 230.922 56.418Q229.588 55.866 228.852 55.36L230.82999999999998 51.22Q231.474 51.542 232.555 52.025000000000006Q233.636 52.508 235.108 52.876000000000005Q236.57999999999998 53.244 238.42 53.244Q240.398 53.244 241.962 52.439Q243.526 51.634 244.4 49.978Q245.274 48.322 245.274 45.746V43.446Q244.078 45.378 242.16899999999998 46.459Q240.26 47.54 237.822 47.54Q234.694 47.54 232.37099999999998 46.114000000000004Q230.048 44.688 228.737 42.135000000000005Q227.426 39.582 227.426 36.224000000000004Q227.426 32.636 228.737 30.014000000000003Q230.048 27.392 232.37099999999998 25.92Q234.694 24.448 237.822 24.448Q240.26 24.448 242.16899999999998 25.552Q244.078 26.656 245.274 28.726V25.0H250.426V45.608Q250.426 49.518 248.954 52.254999999999995Q247.482 54.992 244.814 56.394999999999996Q242.146 57.798 238.60399999999998 57.798ZM239.248 43.17Q240.99599999999998 43.17 242.307 42.25Q243.618 41.33 244.35399999999998 39.742999999999995Q245.09 38.156 245.09 36.086Q245.09 33.97 244.35399999999998 32.382999999999996Q243.618 30.796 242.284 29.899Q240.95 29.002 239.202 29.002Q237.362 29.002 235.959 29.899Q234.55599999999998 30.796 233.75099999999998 32.382999999999996Q232.946 33.97 232.946 36.086Q232.946 38.156 233.75099999999998 39.742999999999995Q234.55599999999998 41.33 235.98199999999997 42.25Q237.408 43.17 239.248 43.17Z M254.93 48.0V25.0H260.082V29.186Q261.462 27.024 263.66999999999996 25.966Q265.878 24.908 268.224 24.908V29.830000000000002Q266.108 29.830000000000002 264.245 30.405Q262.382 30.98 261.23199999999997 32.268Q260.082 33.556 260.082 35.672V48.0Z M281.00800000000004 48.552Q277.558 48.552 274.867 47.010999999999996Q272.17600000000004 45.47 270.658 42.756Q269.14000000000004 40.042 269.14000000000004 36.5Q269.14000000000004 32.958 270.635 30.244Q272.13 27.53 274.798 25.989Q277.466 24.448 280.916 24.448Q284.36600000000004 24.448 287.034 25.989Q289.702 27.53 291.197 30.244Q292.692 32.958 292.692 36.5Q292.692 40.042 291.22 42.756Q289.74800000000005 45.47 287.08000000000004 47.010999999999996Q284.41200000000003 48.552 281.00800000000004 48.552ZM281.00800000000004 43.814Q282.894 43.814 284.366 42.870999999999995Q285.838 41.928 286.66600000000005 40.295Q287.494 38.662 287.494 36.5Q287.494 34.338 286.64300000000003 32.705Q285.79200000000003 31.072 284.32000000000005 30.128999999999998Q282.848 29.186 280.916 29.186Q278.98400000000004 29.186 277.51200000000006 30.106Q276.04 31.026 275.212 32.682Q274.384 34.338 274.384 36.5Q274.384 38.662 275.235 40.295Q276.086 41.928 277.581 42.870999999999995Q279.076 43.814 281.00800000000004 43.814Z M301.382 48.0 293.562 25.0H298.76000000000005L304.05 41.008L309.34000000000003 25.0H314.40000000000003L319.644 40.778L324.934 25.0H330.13200000000006L322.312 48.0H317.206L311.87 31.486L306.48800000000006 48.0Z" fill="var(--primary)"/><circle cx="338.6" cy="44.5" r="5" fill="var(--accent)"/></svg>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="btn" href="book.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<div class="sample-banner"><strong>This is a sample.</strong> The business and numbers are made up so I can show you real detail without sharing a client's data. The method and format are exactly what you'd get.</div>
+
+<main class="section" style="padding-top:48px">
+  <div class="wrap report">
+    <article class="doc">
+
+      <div class="label">Funnel and Messaging Audit</div>
+      <h1 style="font-size:clamp(2rem,4.5vw,3rem)">Example Coaching Co.</h1>
+      <p class="lede" style="margin:0">Webinar funnel for a $997 group coaching program for new coaches.</p>
+      <dl class="cover-meta">
+        <div><dt>What I reviewed</dt><dd>Meta ads, webinar funnel, emails, checkout, tracking</dd></div>
+        <div><dt>Time period</dt><dd>Last 90 days</dd></div>
+        <div><dt>Prepared by</dt><dd>Jessica West, Connect to Grow</dd></div>
+      </dl>
+
+      <h2>The short version</h2>
+      <p>Your offer is good, and people who make it to the end of your webinar buy at a healthy rate. The problem is how many people fall off before they get there, and that the numbers you're using to make ad decisions are off. Three fixes will do most of the work:</p>
+      <ol class="big3">
+        <li><b>Make the ad and the sales page promise the same thing.</b> The ad speaks to brand-new coaches. The sales page opens by talking to people building a six-figure business. Beginners feel like they wandered into the wrong room.</li>
+        <li><b>Get more registrants to actually show up.</b> Only 1 in 4 people who register attend live. Part of the reason: only 18% of registrants open the reminder email, so most people never see it. There's also just one reminder and no text message.</li>
+        <li><b>Fix your sales tracking before changing the ad budget.</b> Meta reports 14 sales a month, but that tracking isn't reliable. When I matched sales to where buyers came from, only 3 came from ads. The ads aren't paying for themselves right now.</li>
+      </ol>
+
+      <h2>Scorecard</h2>
+      <table>
+        <thead><tr><th>Area</th><th>Status</th><th>One-line read</th></tr></thead>
+        <tbody>
+          <tr><td>Ads</td><td><span class="pill work">Needs work</span></td><td>Clicks are cheap, but only 3 sales a month trace back to ads.</td></tr>
+          <tr><td>Registration page</td><td><span class="pill good">Strong</span></td><td>12% of visitors register. Clear and simple.</td></tr>
+          <tr><td>Show-up rate</td><td><span class="pill leak">Low</span></td><td>25% show up. Only 18% open the reminder email.</td></tr>
+          <tr><td>Messaging alignment</td><td><span class="pill work">Needs tweaking</span></td><td>The promise changes between the ad and the sales page.</td></tr>
+          <tr><td>Sales page and checkout</td><td><span class="pill work">Needs work</span></td><td>The payment plan is only mentioned in the FAQ.</td></tr>
+          <tr><td>Follow-up emails</td><td><span class="pill work">Needs work</span></td><td>Two emails after the webinar. No replay deadline.</td></tr>
+          <tr><td>Tracking</td><td><span class="pill leak">Not working</span></td><td>Meta's sales numbers don't match real sales.</td></tr>
+          <tr><td>Email list health</td><td><span class="pill work">Needs work</span></td><td>22% of the list hasn't opened in 6 months.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Where people drop off</h2>
+      <p>Last 90 days, monthly average. Each bar shows how many people made it to that step.</p>
+      <div class="bars">
+        <div class="bar-row"><span>Saw the registration page</span><span class="bar"><i style="width:100%"></i></span><b>9,400</b></div>
+        <div class="bar-row"><span>Registered</span><span class="bar"><i style="width:48%"></i></span><b>1,128 (12%)</b></div>
+        <div class="bar-row leak"><span>Showed up live</span><span class="bar"><i style="width:12%"></i></span><b>282 (25%)</b></div>
+        <div class="bar-row"><span>Visited sales page</span><span class="bar"><i style="width:6%"></i></span><b>140 (50%)</b></div>
+        <div class="bar-row"><span>Bought</span><span class="bar"><i style="width:2%"></i></span><b>9 (6.4%)</b></div>
+      </div>
+      <p class="bar-note">Bars after the first step are not to scale, so the smaller steps stay visible. Percentages are of the step before. Sales include all sources, not just ads (see #3).</p>
+      <p>The biggest loss is between registering and showing up: about 850 people a month say yes and then don't come. That's where the easiest money is.</p>
+
+      <h2>Findings, in order of priority</h2>
+
+      <div class="finding">
+        <div class="finding-top"><span class="rank">#1</span><h3 style="margin:0">The promise changes halfway through</h3><span class="pill leak">High impact</span><span class="pill good">Low effort</span></div>
+        <dl>
+          <div><dt>What I found</dt><dd>Each step describes the program differently, and each one moves further from the person who clicked the ad.</dd></div>
+        </dl>
+        <div class="compare">
+          <div><span>The ad says</span><q>Land your first 10 clients, even if you're brand new.</q></div>
+          <div><span>The webinar says</span><q>The Client Attraction Masterclass</q></div>
+          <div><span>The sales page opens with</span><q>Scale to a six-figure coaching business.</q></div>
+        </div>
+        <dl style="margin-top:14px">
+          <div><dt>Why it matters</dt><dd>The people buying are beginners. When the sales page talks to someone further along, beginners decide it isn't for them. 4 of the 6 "not right now" replies to your follow-up emails mention feeling "not ready."</dd></div>
+          <div><dt>What to do</dt><dd>Rewrite the top of the sales page and the webinar title around the first-10-clients promise. Keep "six figures" as where this can lead, not where it starts.</dd></div>
+        </dl>
+      </div>
+
+      <div class="finding">
+        <div class="finding-top"><span class="rank">#2</span><h3 style="margin:0">Most registrants never show up</h3><span class="pill leak">High impact</span><span class="pill work">Medium effort</span></div>
+        <dl>
+          <div><dt>What I found</dt><dd>Only 18% of registrants open the reminder email, so most people never get the nudge to show up. The emails are landing in spam and promotions folders, partly because of the inactive subscribers on the list (see #6). On top of that, there's only one reminder, the confirmation has no calendar link, and there's no text message option.</dd></div>
+          <div><dt>Why it matters</dt><dd>People can't show up to something they've forgotten about. Every extra person on the live call is another chance at a sale, without spending another dollar on ads.</dd></div>
+          <div><dt>What to do</dt><dd>Clean up the list so emails reach the inbox. Add a calendar link to the confirmation. Send reminders the day before, the morning of, 1 hour before, and as you go live. Add an optional phone number field and send texts 15 minutes before, as it starts, and 5 minutes in saying it isn't too late to join. Texts don't depend on email delivery, and the last two catch people who meant to come and lost track of time.</dd></div>
+        </dl>
+      </div>
+
+      <div class="finding">
+        <div class="finding-top"><span class="rank">#3</span><h3 style="margin:0">The ads aren't doing what Meta says they are</h3><span class="pill leak">High impact</span><span class="pill good">Low effort</span></div>
+        <dl>
+          <div><dt>What I found</dt><dd>Meta reports 14 purchases a month, but that tracking isn't reliable. It counts some people more than once and takes credit for sales that came from other places. Stripe shows 9 real sales. When I matched each buyer to where they came from, only 3 clicked an ad. The other 6 came from your email list and Instagram.</dd></div>
+          <div><dt>Why it matters</dt><dd>Going by Meta, each sale costs about $429 in ads. In reality, the $6,000 a month in ads brings in 3 sales, or about $2,000 per sale for a $997 program. The ads are losing money, and raising the budget based on Meta's numbers would make it worse.</dd></div>
+          <div><dt>What to do</dt><dd>Pass purchase data from checkout back to Meta, and set up a simple weekly report that compares ad spend to real sales from Stripe. Make budget decisions from that report.</dd></div>
+        </dl>
+      </div>
+
+      <div class="finding">
+        <div class="finding-top"><span class="rank">#4</span><h3 style="margin:0">The payment plan is hidden</h3><span class="pill work">Medium impact</span><span class="pill good">Low effort</span></div>
+        <dl>
+          <div><dt>What I found</dt><dd>A 3-payment option exists, but it's only mentioned in the last FAQ question. The checkout page shows only the full price.</dd></div>
+          <div><dt>What to do</dt><dd>Show both options on the sales page buttons and on the checkout page.</dd></div>
+        </dl>
+      </div>
+
+      <div class="finding">
+        <div class="finding-top"><span class="rank">#5</span><h3 style="margin:0">Follow-up ends too soon</h3><span class="pill work">Medium impact</span><span class="pill work">Medium effort</span></div>
+        <dl>
+          <div><dt>What I found</dt><dd>Two emails go out after the webinar, and the replay has no deadline, so there's no reason to decide now.</dd></div>
+          <div><dt>What to do</dt><dd>A 5-email sequence over 4 days: the replay with a clear end date, a student story, answers to the "not ready" worry, the payment plan, and a final reminder.</dd></div>
+        </dl>
+      </div>
+
+      <div class="finding">
+        <div class="finding-top"><span class="rank">#6</span><h3 style="margin:0">Inactive subscribers are hurting delivery</h3><span class="pill work">Medium impact</span><span class="pill good">Low effort</span></div>
+        <dl>
+          <div><dt>What I found</dt><dd>About 22% of the list hasn't opened an email in 6 months.</dd></div>
+          <div><dt>What to do</dt><dd>Send a short "still want to hear from me?" sequence, then remove anyone who doesn't respond. More of your emails will land in the inbox instead of spam, including the webinar reminders (see #2).</dd></div>
+        </dl>
+      </div>
+
+      <h2>Action plan</h2>
+      <div class="plan">
+        <div><h3>This week</h3><ul><li>Rewrite the sales page headline and webinar title (#1)</li><li>Show the payment plan on checkout (#4)</li><li>Start the weekly spend vs. real sales report (#3)</li><li>Hold ad spend steady until tracking is fixed (#3)</li></ul></div>
+        <div><h3>This month</h3><ul><li>Clean up inactive subscribers (#6)</li><li>New reminder sequence and text option (#2)</li><li>Send purchase data back to Meta (#3)</li><li>New 5-email follow-up (#5)</li></ul></div>
+        <div><h3>When you can</h3><ul><li>Check results after 30 days and adjust</li></ul></div>
+      </div>
+
+      <h2>What happens next</h2>
+      <p>We'll meet to walk through this together, so you can ask questions and we can adjust the priorities to fit your time and budget. After that, the plan is yours. Hand it to your team, do it yourself, or have me build any part of it.</p>
+      <p class="fine">Sample report. Example Coaching Co. is a fictional business and all figures are illustrative.</p>
+    </article>
+
+    <div class="end-cta">
+      <h2 style="border:0;padding:0;margin:0 0 10px">Want one of these for <em>your</em> business?</h2>
+      <p class="lede" style="margin:0 auto 24px">Tell me what's going on, and we'll talk about whether an audit makes sense.</p>
+      <a class="btn" href="book.html">Book a call</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> Connect to Grow</span>
+    <span class="footer-links"><a href="policies.html">Policies</a><a href="mailto:connect2growavl@gmail.com">connect2growavl@gmail.com</a></span>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

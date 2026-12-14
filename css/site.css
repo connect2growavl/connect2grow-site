@@ -968,3 +968,20 @@ html[data-palette="spruce"] h1, html[data-palette="spruce"] h2, html[data-palett
   html[data-palette="spruce"] .about-line { line-height: 1.35; }
   html[data-palette="spruce"] .about-line .script { margin-top: 6px; }
 }
+
+/* ---------- Find / Connect / Grow ---------- */
+html[data-palette="spruce"] .level-word { font-family: var(--font-script); font-size: 3.4rem; line-height: .9; margin: 0 0 6px; color: var(--rose-text); transform: skewX(16deg); transform-origin: left bottom; display: inline-block; }
+html[data-palette="spruce"] .levels > div:nth-child(2) .level-word { color: var(--accent-text); }
+html[data-palette="spruce"] .levels > div:nth-child(3) .level-word { color: var(--sage-text); }
+html[data-palette="spruce"] .levels h3 { font-size: 1.65rem; }
+.level-format { margin: 14px 0 0 !important; font-size: .82rem !important; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink) !important; }
+.level-link { display: inline-block; margin-top: 18px; font-weight: 500; color: var(--primary); text-underline-offset: 3px; }
+@media (min-width: 861px) {
+  .levels { grid-template-rows: repeat(6, auto); }
+  .levels > div { grid-row: span 6; }
+  .levels .menu-toggle { display: none; }
+}
+@media (max-width: 760px) { html[data-palette="spruce"] .level-word { font-size: 3.6rem; } }
+html[data-palette="spruce"] .level-word { margin: 4px 0 4px 10px; }
+html[data-palette="spruce"] #services .intro h2 { margin-bottom: 26px; }
+.level-link { display: table; }

@@ -902,3 +902,69 @@ html[data-palette="spruce"] .cta-panel .script { color: var(--ink); font-size: 1
 .connect-list h3 { font-size: 1.4rem; margin: 0 0 6px; }
 .connect-list p { margin: 0; color: var(--muted); }
 @media (max-width: 860px) { .connect-map { grid-template-columns: 1fr; gap: 28px; } .venn { max-width: 300px; } }
+
+/* =====================================================================
+   Fonts: Cormorant Garamond + Jost, with straightened Windsong (Dec 14)
+   ===================================================================== */
+@font-face { font-family: "Windsong"; src: url("../assets/fonts/windsong.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+html[data-palette="spruce"] {
+  --font-head: "Cormorant Garamond", Georgia, serif; --head-weight: 500;
+  --font-body: "Jost", system-ui, sans-serif;
+  --font-hand: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Windsong", cursive;
+}
+html[data-palette="spruce"] body { font-family: var(--font-body); font-weight: 400; }
+html[data-palette="spruce"] h1, html[data-palette="spruce"] h2, html[data-palette="spruce"] h3 { font-family: var(--font-head); font-weight: 500; }
+html[data-palette="spruce"] h1 { font-size: clamp(2.5rem, 4.6vw, 3.9rem); line-height: 1.08; letter-spacing: -0.01em; }
+html[data-palette="spruce"] h2 { font-size: clamp(2rem, 3.3vw, 2.75rem); line-height: 1.1; letter-spacing: -0.005em; }
+html[data-palette="spruce"] h3 { font-size: 1.45rem; }
+html[data-palette="spruce"] .proof strong { font-size: 2.3rem; font-weight: 500; }
+html[data-palette="spruce"] .kicker-line, html[data-palette="spruce"] .about-line { font-family: var(--font-head); font-weight: 500; font-size: 1.5em; }
+html[data-palette="spruce"] .questions .q { font-weight: 500; font-size: clamp(1.9rem, 3.2vw, 2.5rem); }
+html[data-palette="spruce"] .btn { font-family: var(--font-body); font-weight: 500; letter-spacing: .01em; }
+
+/* Straightened Windsong for handwritten accents */
+html[data-palette="spruce"] .script,
+html[data-palette="spruce"] h1 em.scribble,
+html[data-palette="spruce"] .pains-head .pains-hint,
+html[data-palette="spruce"] .report-note {
+  font-family: var(--font-script); font-weight: 400; font-style: normal; letter-spacing: 0;
+}
+html[data-palette="spruce"] .script, html[data-palette="spruce"] h1 em.scribble {
+  display: inline-block; transform: skewX(16deg); font-size: 1.12em; line-height: 1; color: var(--rose-text); margin: 0 .1em;
+}
+html[data-palette="spruce"] h1 em.scribble { font-size: 1.1em; }
+html[data-palette="spruce"] .about-line .script { font-size: 1.12em; }
+html[data-palette="spruce"] .section--green .script { color: #F4A8A0; font-size: 1.15em; }
+html[data-palette="spruce"] .cta-panel .script { color: var(--ink); font-size: 1.12em; }
+html[data-palette="spruce"] .pains-head .pains-hint { font-size: 2.3rem; transform: rotate(-3deg); }
+html[data-palette="spruce"] .pains-head .pains-hint span { display: inline-block; transform: skewX(16deg); }
+html[data-palette="spruce"] .report-note { font-size: 2.6rem; }
+.venn-label { font-family: "Cormorant Garamond", Georgia, serif; font-size: 23px; font-weight: 500; }
+.venn-center { font-family: "Windsong", cursive; font-size: 46px; transform: skewX(16deg); transform-box: fill-box; transform-origin: center; }
+@media (max-width: 760px) { html[data-palette="spruce"] .pains-head .pains-hint { font-size: 1.9rem; } html[data-palette="spruce"] .report-note { font-size: 2rem; } }
+/* Windsong sizing: it runs small, so scale it up (more on phones) */
+html[data-palette="spruce"] .script { font-size: 1.5em; line-height: .85; }
+html[data-palette="spruce"] h1 em.scribble { font-size: 1.32em; line-height: .9; }
+html[data-palette="spruce"] .about-line .script { font-size: 1.7em; }
+html[data-palette="spruce"] .section--green .script { font-size: 1.65em; }
+html[data-palette="spruce"] .cta-panel .script { font-size: 1.45em; }
+html[data-palette="spruce"] .pains-head h2 .script { font-size: 1.45em; }
+html[data-palette="spruce"] .pains-head .pains-hint { font-size: 2.9rem; }
+html[data-palette="spruce"] .report-note { font-size: 3rem; }
+.venn-center { font-size: 60px; }
+@media (max-width: 760px) {
+  html[data-palette="spruce"] .script { font-size: 1.65em; }
+  html[data-palette="spruce"] h1 em.scribble { font-size: 1.45em; }
+  html[data-palette="spruce"] .about-line .script { font-size: 1.85em; }
+  html[data-palette="spruce"] .section--green .script { font-size: 1.8em; }
+  html[data-palette="spruce"] .pains-head .pains-hint { font-size: 2.5rem; }
+  html[data-palette="spruce"] .report-note { font-size: 2.5rem; white-space: normal; }
+}
+html[data-palette="spruce"] h1, html[data-palette="spruce"] h2, html[data-palette="spruce"] h3, html[data-palette="spruce"] .proof strong, html[data-palette="spruce"] .kicker-line { font-variant-numeric: lining-nums; }
+@media (max-width: 760px) { html[data-palette="spruce"] .proof strong { font-size: 1.7rem; white-space: nowrap; } }
+@media (max-width: 760px) {
+  html[data-palette="spruce"] .pains-head .pains-hint { padding-left: 14px; font-size: 2.3rem; }
+  html[data-palette="spruce"] .about-line { line-height: 1.35; }
+  html[data-palette="spruce"] .about-line .script { margin-top: 6px; }
+}

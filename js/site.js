@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
     b.addEventListener("click", function () {
       var open = b.getAttribute("aria-expanded") !== "true";
       b.setAttribute("aria-expanded", open ? "true" : "false");
-      b.textContent = open ? "Hide the list" : "See what's included";
+      b.textContent = open ? "Hide the list" : (b.dataset.label || "See what's included");
       b.parentElement.classList.toggle("menu-open", open);
     });
   });

@@ -26,7 +26,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/site.js"></script>
 </head>
@@ -111,10 +111,10 @@
           <h3>Ads and growth</h3>
           <p>Ads measured against real sales, and the tracking to prove it.</p>
           <button type="button" class="menu-toggle" aria-expanded="false">See what's included</button>
-          <ul class="menu"><li>Meta and Google ads management</li><li>Tracking you can trust</li><li>Heatmaps and user behavior</li><li>SEO and AI search</li><li>HTML websites</li></ul>
+          <ul class="menu"><li>Meta and Google ads management</li><li>Conversion and sales tracking setup</li><li>Heatmaps and user behavior</li><li>SEO and AI search</li><li>HTML websites</li></ul>
         </div>
       </div>
-      <p class="also">And so much more. Don't see what you need? <a href="book.html">Ask me on a call.</a></p>
+      <p class="also">Don't see what you need? <a href="book.html">Ask me on a call.</a></p>
     </div>
   </section>
 
@@ -130,16 +130,10 @@
           <a class="btn btn--ghost" href="book.html">Book a call</a>
         </div>
       </div>
-      <a class="report-peek" href="sample-report.html" aria-label="Open the sample report">
-        <span class="peek-tag">Sample</span>
-        <span class="peek-title">Funnel and Messaging Audit</span>
-        <span class="peek-sub">Example Coaching Co.</span>
-        <span class="peek-row"><span>Ads</span><span class="pill work">Needs work</span></span>
-        <span class="peek-row"><span>Show-up rate</span><span class="pill leak">Low</span></span>
-        <span class="peek-row"><span>Messaging alignment</span><span class="pill work">Needs tweaking</span></span>
-        <span class="peek-row"><span>Checkout</span><span class="pill work">Needs work</span></span>
-        <span class="peek-row"><span>Tracking</span><span class="pill leak">Not working</span></span>
-        <span class="peek-fix"><b>Fix first:</b> the ad and the sales page promise two different things.</span>
+      <a class="report-photo" href="sample-report.html" aria-label="Open the sample audit report">
+        <span class="report-note" aria-hidden="true">your top three fixes, in plain English<svg viewBox="0 0 60 50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 C 26 6, 44 16, 50 40"/><path d="M41 33 L 50 41 L 55 30"/></svg></span>
+        <img src="assets/report-preview.jpg" alt="The first page of a sample audit report, listing the three fixes that matter most" width="852" height="983" loading="lazy">
+        
       </a>
     </div>
   </section>
@@ -151,7 +145,7 @@
         <h2>The person behind Connect to Grow</h2>
         <p>I'm Jessica. For more than six years, I've run marketing for multiple 7-figure brands, from the first ad someone sees to the last onboarding email they get. That includes more than $1.76 million in Meta and Google ad spend.</p>
         <p>I came to marketing through people. I worked as a crisis advocate, researched how public policy affects families, and taught college sociology. That work taught me to notice what makes someone trust you or pull back, and to check every hunch against real data.</p>
-        <p class="about-line">So I always look at two things: what your numbers say, and what your buyer is feeling.</p>
+        <p class="about-line">So I always look at two things: what your numbers say, and <span class="script">what your buyer is feeling.</span></p>
         <p class="small-note">I live in the mountains of Western North Carolina and work with clients anywhere.</p>
       </div>
       <aside>
@@ -162,7 +156,7 @@
             <div><dt>Ad spend managed</dt><dd>$1.76M+ on Meta and Google</dd></div>
             <div><dt>Education</dt><dd>M.A., Sociology</dd></div>
             <div><dt>Tools I work in</dt>
-              <dd class="tools"><span>Meta Ads</span><span>Google Ads</span><span>HubSpot</span><span>ClickFunnels</span><span>ActiveCampaign</span><span>Kit</span><span>ThriveCart</span><span>Leadpages</span><span>Zapier</span><span>SegMetrics</span><span>Hyros</span><span>Microsoft Clarity</span><span>Cloudflare</span><span>GitHub</span><span class="more">and more</span></dd>
+              <dd class="tools-list">Meta Ads, Google Ads, HubSpot, ClickFunnels, ActiveCampaign, Kit, ThriveCart, Leadpages, Zapier, SegMetrics, Hyros, Microsoft Clarity, Cloudflare, GitHub, and more.</dd>
             </div>
           </dl>
         </div>
@@ -173,8 +167,13 @@
   <!-- PROBLEM -->
   <section class="section section--problem section--alt">
     <div class="wrap">
-      <h2>Sound familiar?</h2>
-      <p class="pains-hint">Tap the ones that sound like you.</p>
+      <div class="pains-head">
+        <div>
+          <h2>Sound <span class="script">familiar?</span></h2>
+          <p class="lede">If you nod at a few of these, you're in good company.</p>
+        </div>
+        <p class="pains-hint"><span>tap the ones that sound like you</span><svg viewBox="0 0 70 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 C 40 4, 58 22, 52 52"/><path d="M44 45 L 52 53 L 59 43"/></svg></p>
+      </div>
       <div class="pains">
         <button type="button" class="pain" data-theme="message" aria-pressed="false">You're showing up on social media every day, and it still isn't turning into sales.</button>
         <button type="button" class="pain" data-theme="ads" aria-pressed="false">Your ad costs keep climbing, but your sales aren't climbing with them.</button>
@@ -205,19 +204,30 @@
         <h2>Connect the right things, and growth follows.</h2>
         <p class="lede">That's the idea behind the name. When a business feels stuck, I look at three connections.</p>
       </div>
-      <div class="connections">
-        <div>
-          <h3>Connect with your people</h3>
-          <p>What does your buyer want, and what do they need to hear before they say yes? I check whether your marketing actually says it.</p>
-        </div>
-        <div>
-          <h3>Connect the pieces</h3>
-          <p>Your ad, sales page, emails, and checkout should feel like one conversation. I find the spot where it breaks down.</p>
-        </div>
-        <div>
-          <h3>Connect your data to the truth</h3>
-          <p>Ad platforms often take credit for sales they didn't make. I check every number against your real revenue, so you know what's working.</p>
-        </div>
+      <div class="connect-map">
+        <svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Three overlapping circles: your people, the pieces, and the truth. Where all three overlap is growth.">
+          <circle cx="140" cy="140" r="110" fill="#E07B74" fill-opacity=".38"/>
+          <circle cx="260" cy="140" r="110" fill="#E3A23B" fill-opacity=".38"/>
+          <circle cx="200" cy="245" r="110" fill="#7FAA8E" fill-opacity=".42"/>
+          <text x="98" y="112" text-anchor="middle" class="venn-label">your</text><text x="98" y="134" text-anchor="middle" class="venn-label">people</text>
+          <text x="302" y="112" text-anchor="middle" class="venn-label">the</text><text x="302" y="134" text-anchor="middle" class="venn-label">pieces</text>
+          <text x="200" y="318" text-anchor="middle" class="venn-label">the truth</text>
+          <text x="200" y="196" text-anchor="middle" class="venn-center">growth</text>
+        </svg>
+        <ol class="connect-list">
+          <li class="c-rose">
+            <h3>Connect with your people</h3>
+            <p>What does your buyer want, and what do they need to hear before they say yes? I check whether your marketing actually says it.</p>
+          </li>
+          <li class="c-gold">
+            <h3>Connect the pieces</h3>
+            <p>Your ad, sales page, emails, and checkout should feel like one conversation. I find the spot where it breaks down.</p>
+          </li>
+          <li class="c-sage">
+            <h3>Connect your data to the truth</h3>
+            <p>Ad platforms often take credit for sales they didn't make. I check every number against your real revenue, so you know what's working.</p>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -234,7 +244,7 @@
         <div><p class="q">Is this for someone like me?</p><p>If they can't see themselves in your words, they leave.</p></div>
         <div><p class="q">Why now?</p><p>Without a reason to act today, "later" wins every time.</p></div>
       </div>
-      <p class="kicker-line">Most funnels answer one or two. I make sure yours answers all three, in the right order.</p>
+      <p class="kicker-line">Most funnels answer one or two. I make sure yours answers <span class="script">all three, in the right order.</span></p>
     </div>
   </section>
 
@@ -282,27 +292,23 @@
   <!-- FAQ -->
   <section class="section section--alt" id="faq">
     <div class="wrap">
-      <h2 class="center">Questions</h2>
+      <h2 class="center">FAQs</h2>
       <div class="faq">
         <details>
-          <summary>How much does an audit cost?</summary>
-          <p>One flat fee, quoted after our call. It depends on how much there is to review. You'll know the full price before anything starts.</p>
-        </details>
-        <details>
-          <summary>How long does an audit usually take?</summary>
-          <p>It depends on how complex your funnel is and what we find along the way. One funnel with a short email sequence goes faster than several ad campaigns, landing pages, and launches. After our call, I'll give you a timeline before anything starts.</p>
-        </details>
-        <details>
-          <summary>Can you just run our ads, or just build the funnel?</summary>
-          <p>Yes. The audit is a good starting point, but it isn't required. Tell me what you need on the call.</p>
-        </details>
-        <details>
-          <summary>Do you work as a fractional CMO?</summary>
-          <p>Yes. If you need someone to own the marketing plan, budget, and numbers without hiring full time, we can set that up monthly.</p>
+          <summary>What do I actually get from an audit?</summary>
+          <p>A written report that walks through your ads, pages, emails, checkout, and tracking. Every problem is ranked by how much it's likely costing you, with a clear fix for each. Then we get on a call and go through it together. The report is yours to keep.</p>
         </details>
         <details>
           <summary>Do I have to hire you to make the fixes?</summary>
           <p>No. The report is written so you or your team can act on it.</p>
+        </details>
+        <details>
+          <summary>Can you just run our ads, or just build the funnel?</summary>
+          <p>Yes. The audit is a good starting point, but it isn't required.</p>
+        </details>
+        <details>
+          <summary>Do you work as a fractional CMO?</summary>
+          <p>Yes. If you need someone to own the marketing plan, budget, and numbers without hiring full time, we can set that up monthly.</p>
         </details>
         <details>
           <summary>What do you need from me?</summary>
@@ -312,6 +318,10 @@
           <summary>Can you guarantee results?</summary>
           <p>No, and be wary of anyone who does. I can promise an honest read of your business, backed by your own numbers, and a clear plan.</p>
         </details>
+        <details>
+          <summary>How much does it cost, and how long does it take?</summary>
+          <p>Audits are one flat fee, so you'll never get a surprise bill. The price and timeline depend on how much there is to review, since one webinar funnel is a lot less work than three launches and five ad campaigns. You'll get both in writing before anything starts.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -320,7 +330,7 @@
   <section class="section">
     <div class="wrap">
       <div class="cta-panel">
-        <h2>Let's find what isn't connecting.</h2>
+        <h2>Let's find what <span class="script">isn't connecting.</span></h2>
         <p class="lede">Tell me a little about your business, and I'll get back to you to set up a call.</p>
         <div class="btn-row">
           <a class="btn btn--light" href="book.html">Book a call</a>

@@ -1055,3 +1055,11 @@ html[data-palette="spruce"] #services { padding-top: clamp(48px, 5.5vw, 72px); }
   html[data-palette="spruce"] .report-photo, html[data-palette="spruce"] .report-arch { display: none !important; }
   html[data-palette="spruce"] .cta-panel h2 .script { margin-inline: auto; }
 }
+@media (max-width: 760px) {
+  /* Process steps: arch icon on the left, number, title and text on the right */
+  html[data-palette="spruce"] ol.steps li { display: grid !important; grid-template-columns: 56px minmax(0,1fr); column-gap: 16px; align-items: start; }
+  html[data-palette="spruce"] ol.steps li .num { grid-column: 1; grid-row: 1 / span 3; margin: 0 !important; width: 52px !important; height: 56px !important; }
+  html[data-palette="spruce"] ol.steps li .step-no { grid-column: 2; grid-row: 1; margin: 2px 0 4px; }
+  html[data-palette="spruce"] ol.steps li h3 { grid-column: 2; grid-row: 2; margin: 0 0 4px; }
+  html[data-palette="spruce"] ol.steps li p { grid-column: 2; grid-row: 3; }
+}

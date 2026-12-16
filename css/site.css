@@ -994,3 +994,64 @@ html[data-palette="spruce"] #services .intro h2 { margin-bottom: 26px; }
 /* Tighter gap between hero and services */
 html[data-palette="spruce"] .hero { padding-bottom: clamp(36px, 4.5vw, 60px); }
 html[data-palette="spruce"] #services { padding-top: clamp(48px, 5.5vw, 72px); }
+
+/* ================= Mobile pass ================= */
+.m-only { display: none !important; }
+@media (max-width: 760px) {
+  .m-hide { display: none !important; }
+  .m-only { display: inline !important; }
+
+  /* Flow on phones: hook, their problem, the offers, the audit, then me */
+  main { display: flex; flex-direction: column; }
+  main > .hero { order: 1; }
+  main > #problem { order: 2; }
+  main > #services { order: 3; background: var(--bg); }
+  main > #audit { order: 4; }
+  main > #about { order: 5; }
+  main > #how { order: 6; background: var(--surface-alt); }
+  main > #why { order: 7; }
+  main > section:nth-of-type(n+8) { order: 8; }
+
+  /* Breathing room, not dead space */
+  html[data-palette="spruce"] .section { padding: 56px 0; }
+  html[data-palette="spruce"] .hero { padding-bottom: 44px; }
+  html[data-palette="spruce"] #services { padding-top: 56px; }
+
+  /* Script: a little heavier and never crashing into the line above */
+  html[data-palette="spruce"] .script,
+  html[data-palette="spruce"] h1 em.scribble,
+  html[data-palette="spruce"] .level-word,
+  html[data-palette="spruce"] .pains-head .pains-hint,
+  html[data-palette="spruce"] .report-note { -webkit-text-stroke: .45px currentColor; }
+  html[data-palette="spruce"] h2 .script,
+  html[data-palette="spruce"] .about-line .script,
+  html[data-palette="spruce"] .kicker-line .script, html[data-palette="spruce"] .section--green .script { display: block; width: fit-content; margin-top: 10px; line-height: 1; }
+  html[data-palette="spruce"] #services .intro h2 .script { margin-top: 14px; }
+
+  /* Proof stats: short labels so three fit side by side */
+  html[data-palette="spruce"] .proof { gap: 14px; }
+  html[data-palette="spruce"] .proof span { font-size: .9rem; }
+
+  /* Hints in script: one short line each */
+  html[data-palette="spruce"] .pains-head .pains-hint { font-size: 2.3rem; line-height: 1.05; padding-left: 6px; margin: 12px 0 6px; white-space: normal; }
+  html[data-palette="spruce"] .report-note { padding-left: 6px; margin: 0 0 8px; transform: rotate(-3deg); }
+  html[data-palette="spruce"] .report-note .rn-a,
+  html[data-palette="spruce"] .report-note .rn-b { display: block; }
+  html[data-palette="spruce"] .report-note .rn-b { padding-left: 34px; }
+
+  /* Facts card: tools list at body size */
+  html[data-palette="spruce"] .facts .tools-list { font-size: 1rem; line-height: 1.6; font-weight: 400; }
+
+  /* CTA shapes stay behind, out of the button's way */
+  html[data-palette="spruce"] .cta-panel::before { width: 130px; height: 130px; }
+  html[data-palette="spruce"] .cta-panel::after { width: 110px; height: 110px; }
+}
+@media (max-width: 760px) {
+  html[data-palette="spruce"] .pains-head .pains-hint { padding-left: 20px; }
+  html[data-palette="spruce"] .hero-grid { gap: 36px; }
+}
+@media (max-width: 760px) {
+  /* The report screenshot is too small to read on a phone; the button above opens the real thing */
+  html[data-palette="spruce"] .report-photo, html[data-palette="spruce"] .report-arch { display: none !important; }
+  html[data-palette="spruce"] .cta-panel h2 .script { margin-inline: auto; }
+}

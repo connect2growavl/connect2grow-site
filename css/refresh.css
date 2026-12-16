@@ -117,3 +117,24 @@ html[data-palette="spruce"] ol.steps::before, html[data-palette="spruce"] ol.ste
 html[data-palette="spruce"] ol.steps li .num, html[data-palette="spruce"] .section--alt ol.steps li .num { width: 56px !important; height: 60px !important; display: grid; place-items: center; background: var(--surface) !important; border: 1.5px solid var(--gold-line) !important; border-radius: 999px 999px 0 0 !important; box-shadow: none !important; color: var(--primary) !important; margin-bottom: 18px; }
 html[data-palette="spruce"] ol.steps li .num svg { width: 26px; height: 26px; }
 @media (max-width: 900px) { .ring-badge { left: auto; bottom: auto; right: -6px; top: 6px; } }
+
+/* =====================================================================
+   Other pages: booking, sample report, policies
+   ===================================================================== */
+/* Booking */
+.form-arch { position: relative; isolation: isolate; margin: 14px 14px 0 0; }
+.form-arch .arch-line { inset: -14px -14px 14px 14px; border-radius: 220px 220px 0 0; }
+html[data-palette="spruce"] .form-arch .form { border-radius: 220px 220px 6px 6px; padding-top: 88px; box-shadow: 0 24px 50px -36px rgba(18,52,59,.4); }
+html[data-palette="spruce"] .what-happens li::before { content: "0" counter(wh) !important; width: 40px !important; height: 44px !important; display: grid !important; place-items: center; background: none !important; border: 1.5px solid var(--gold-line) !important; border-radius: 999px 999px 0 0 !important; color: var(--accent-text) !important; font-family: var(--font-body) !important; font-size: .72rem !important; letter-spacing: .14em; font-weight: 500 !important; }
+@media (max-width: 900px) { .form-arch { margin: 34px 10px 0 0; } .form-arch .arch-line, html[data-palette="spruce"] .form-arch .form { border-radius: 160px 160px 6px 6px; } html[data-palette="spruce"] .form-arch .form { padding-top: 64px; } }
+
+/* Policies */
+.spark-rule { display: flex; align-items: center; gap: 14px; margin: 56px 0 8px; }
+.spark-rule::before, .spark-rule::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.policy-toc a { border: 1px solid var(--gold-line); border-radius: 999px; padding: 6px 16px; text-decoration: none; }
+
+/* Sample report */
+.doc > .eyebrow { margin-bottom: 10px; }
+html[data-palette="spruce"] .big3 li::before { border-radius: 999px 999px 0 0 !important; background: none !important; border: 1.5px solid var(--gold-line); color: var(--primary) !important; height: 36px !important; content: "0" counter(b3) !important; font-size: .72rem; letter-spacing: .1em; font-weight: 500 !important; }
+html[data-palette="spruce"] .end-cta.cta-panel { margin-top: 64px; padding: 72px 32px 56px; }
+html[data-palette="spruce"] .end-cta.cta-panel h2 { color: #fff; }

@@ -1,0 +1,119 @@
+/* =====================================================================
+   Refresh (Dec 2026): arches with an offset gold line, spaced-caps
+   eyebrows with a sparkle, round text badge, spruce stat band,
+   numbered process with line icons. Same palette and fonts.
+   ===================================================================== */
+html[data-palette="spruce"] {
+  --gold-line: #C9A15A;
+  --cream: #F7F3EC;
+}
+
+/* Sparkle (4-point star) */
+.spark { width: 12px; height: 12px; fill: var(--accent); flex: none; }
+
+/* Eyebrow: spaced caps + sparkle */
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-family: var(--font-body); font-size: .74rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--accent-text); }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold-line); }
+.section--ink .eyebrow, .section--green .eyebrow { color: #F0C27A; }
+.section--ink .eyebrow::before, .section--green .eyebrow::before { background: #F0C27A; opacity: .7; }
+.center .eyebrow { justify-content: center; }
+.center:has(> .eyebrow) { text-align: center; }
+
+/* Shared arch with offset gold outline */
+.hero-arch, .report-arch, .about-arch { position: relative; isolation: isolate; }
+.arch-line { position: absolute; z-index: -1; border: 1.5px solid var(--gold-line); border-radius: 999px 999px 0 0; pointer-events: none; }
+
+/* ---------- Hero ---------- */
+html[data-palette="spruce"] .hero-grid > :last-child::before,
+html[data-palette="spruce"] .hero-grid > :last-child::after { display: none !important; }
+.hero-arch { justify-self: center; width: min(470px, 100%); padding: 72px 36px 36px; background: var(--surface-alt); border-radius: 999px 999px 0 0; }
+.hero-arch .arch-line { inset: -14px 14px 14px -14px; }
+.hero-arch .hero-chart { position: relative; margin: 0; box-shadow: 0 24px 50px -32px rgba(18,52,59,.45); }
+html[data-palette="spruce"] .hero-arch .hero-chart { display: block; }
+
+/* Round text badge */
+.ring-badge { position: absolute; width: 128px; height: 128px; left: -46px; bottom: 54px; border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 1px var(--line); display: grid; place-items: center; z-index: 2; }
+.ring-badge svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; animation: ring-spin 40s linear infinite; }
+.ring-badge text { font-family: var(--font-body); font-size: 10.5px; font-weight: 500; letter-spacing: .2em; fill: var(--primary); }
+.ring-badge .spark { width: 26px; height: 26px; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ring-badge svg:first-child { animation: none; } }
+
+/* Stat band */
+.stat-band { list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 30px 8px; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--primary); color: #fff; border-radius: 4px; }
+.stat-band li { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 4px 24px; }
+.stat-band li + li { border-left: 1px solid rgba(240,194,122,.35); }
+.stat-band svg { width: 38px; height: 38px; color: #F0C27A; flex: none; }
+.stat-band p { margin: 0; }
+.stat-band strong { display: block; font-family: var(--font-head); font-weight: 500; font-size: 1.75rem; line-height: 1.1; font-variant-numeric: lining-nums; }
+.stat-band span { display: block; font-size: .82rem; letter-spacing: .02em; color: rgba(255,255,255,.75); }
+
+/* ---------- Services ---------- */
+.level-num { margin: 0 !important; font-family: var(--font-body); font-size: .72rem !important; letter-spacing: .26em; color: var(--muted) !important; }
+html[data-palette="spruce"] .levels > div { border-top-width: 0 !important; border-radius: 160px 160px 6px 6px; padding-top: 52px; text-align: left; position: relative; }
+html[data-palette="spruce"] .levels > div::after { content: ""; position: absolute; inset: 8px; border: 1px solid var(--line); border-radius: 152px 152px 2px 2px; pointer-events: none; }
+html[data-palette="spruce"] .levels > div > * { position: relative; z-index: 1; }
+html[data-palette="spruce"] .levels .level-num, html[data-palette="spruce"] .levels .level-word { text-align: center; display: block; margin-left: 0 !important; transform: none; }
+html[data-palette="spruce"] .levels .level-word { transform: skewX(16deg); }
+
+/* ---------- Audit ---------- */
+.report-arch { justify-self: center; width: min(470px, 100%); padding: 64px 34px 0; background: rgba(255,255,255,.05); border-radius: 999px 999px 0 0; }
+.report-arch .arch-line { inset: -14px 14px 14px -14px; border-color: rgba(240,194,122,.55); }
+.report-arch .report-photo { transform: none; max-width: none; }
+.report-arch .report-note { position: absolute; top: -34px; right: -24px; margin: 0; z-index: 2; }
+
+/* ---------- About ---------- */
+.about-arch { margin: 14px 14px 30px 0; }
+.about-arch .arch-line { inset: -14px -14px 14px 14px; }
+.about-arch .about-photo { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; margin: 0; object-position: 50% 22%; }
+.hi-note { position: absolute; left: -18px; bottom: 18px; margin: 0; font-family: var(--font-script); font-size: 2.8rem; line-height: 1; color: var(--rose-text); background: var(--bg); padding: 4px 14px 8px; transform: rotate(-4deg); }
+.hi-note::first-line { }
+
+/* ---------- Process ---------- */
+html[data-palette="spruce"] ol.steps { counter-reset: none; gap: 0; border-top: 1px solid var(--gold-line); padding-top: 34px; }
+html[data-palette="spruce"] ol.steps li { padding: 0 24px; position: relative; }
+html[data-palette="spruce"] ol.steps li:first-child { padding-left: 0; }
+html[data-palette="spruce"] ol.steps li + li { border-left: 1px solid var(--line); }
+html[data-palette="spruce"] ol.steps li::before, html[data-palette="spruce"] ol.steps li::after { display: none !important; }
+.step-no { position: absolute; top: -48px; left: 24px; font-size: .72rem; letter-spacing: .26em; color: var(--accent-text); background: var(--surface-alt); padding: 0 10px; }
+ol.steps li:first-child .step-no { left: 0; padding-left: 0; }
+html[data-palette="spruce"] ol.steps li .num { width: 54px; height: 54px; background: none !important; border: 1.5px solid var(--gold-line); color: var(--primary); border-radius: 999px 999px 0 0; }
+html[data-palette="spruce"] ol.steps li .num svg { width: 26px; height: 26px; }
+
+/* ---------- CTA ---------- */
+html[data-palette="spruce"] .cta-panel { background: var(--primary); color: #fff; border-radius: 999px 999px 6px 6px; padding-top: 72px; outline: 1.5px solid var(--gold-line); outline-offset: 10px; max-width: 860px; margin-inline: auto; }
+html[data-palette="spruce"] .cta-panel::before, html[data-palette="spruce"] .cta-panel::after { display: none; }
+html[data-palette="spruce"] .cta-panel h2, html[data-palette="spruce"] .cta-panel .lede { color: #fff; }
+html[data-palette="spruce"] .cta-panel .lede { opacity: .82; }
+html[data-palette="spruce"] .cta-panel .script { color: #F0C27A; }
+html[data-palette="spruce"] .cta-panel .btn--light { background: #F0C27A; color: var(--primary); border-color: #F0C27A; }
+.cta-icon { display: block; width: 44px; height: 44px; margin: 0 auto 10px; color: #F0C27A; }
+.cta-icon svg { width: 100%; height: 100%; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 900px) {
+  .hero-arch { margin-top: 24px; padding: 56px 20px 24px; }
+  .ring-badge { width: 96px; height: 96px; left: -8px; bottom: -30px; }
+  .ring-badge svg:first-child text { font-size: 10px; }
+  .stat-band { grid-template-columns: 1fr; padding: 10px 20px; }
+  .stat-band li { justify-content: flex-start; padding: 16px 0; }
+  .stat-band li + li { border-left: 0; border-top: 1px solid rgba(240,194,122,.35); }
+  html[data-palette="spruce"] ol.steps { border-top: 0; padding-top: 0; gap: 28px; }
+  html[data-palette="spruce"] ol.steps li { padding: 0 !important; border-left: 0 !important; }
+  .step-no { position: static; display: block; padding: 0; margin-bottom: 10px; background: none; }
+  .report-arch { margin-top: 40px; padding: 48px 20px 0; }
+  .report-arch .report-note { right: 0; top: -30px; }
+  html[data-palette="spruce"] .cta-panel { border-radius: 200px 200px 6px 6px; outline-offset: 6px; }
+}
+
+/* Fixes after first preview */
+@media (min-width: 861px) {
+  .levels { grid-template-rows: repeat(8, auto); }
+  .levels > div { grid-row: span 8; }
+}
+html[data-palette="spruce"] .levels .level-num { margin-bottom: 18px !important; }
+.ring-badge { left: -64px; bottom: -44px; }
+html[data-palette="spruce"] ol.steps::before, html[data-palette="spruce"] ol.steps::after { display: none !important; }
+html[data-palette="spruce"] ol.steps li .num, html[data-palette="spruce"] .section--alt ol.steps li .num { width: 56px !important; height: 60px !important; display: grid; place-items: center; background: var(--surface) !important; border: 1.5px solid var(--gold-line) !important; border-radius: 999px 999px 0 0 !important; box-shadow: none !important; color: var(--primary) !important; margin-bottom: 18px; }
+html[data-palette="spruce"] ol.steps li .num svg { width: 26px; height: 26px; }
+@media (max-width: 900px) { .ring-badge { left: auto; bottom: auto; right: -6px; top: 6px; } }
